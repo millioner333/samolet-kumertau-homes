@@ -18,11 +18,11 @@ const base = {
 };
 
 const schema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("lead"), interest: z.enum(["buy", "sell", "rent", "mortgage", "other"]), ...base }),
+  z.object({ kind: z.literal("lead"), interest: z.enum(["buy", "sell", "mortgage", "other"]), ...base }),
   z.object({ kind: z.literal("privacy"), request: z.enum(["delete", "withdraw", "access"]), ...base }),
 ]);
 
-const interestRu = { buy: "Купить", sell: "Продать", rent: "Аренда", mortgage: "Ипотека", other: "Другое" } as const;
+const interestRu = { buy: "Купить", sell: "Продать", mortgage: "Ипотека", other: "Другое" } as const;
 const requestRu = { delete: "Удалить мои данные", withdraw: "Отозвать согласие", access: "Узнать, какие данные хранятся" } as const;
 
 export const submitForm = createServerFn({ method: "POST" })

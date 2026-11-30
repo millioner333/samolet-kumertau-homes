@@ -12,9 +12,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Самолет плюс — агентство недвижимости в Кумертау" },
-      { name: "description", content: "Купить, продать или снять квартиру и дом в Кумертау. Юридическая проверка, ипотека, сопровождение сделки." },
+      { name: "description", content: "Купить или продать квартиру и дом в Кумертау. Юридическая проверка, ипотека, сопровождение сделки." },
       { property: "og:title", content: "Самолет плюс — недвижимость в Кумертау" },
-      { property: "og:description", content: "Купить, продать или снять квартиру и дом в Кумертау." },
+      { property: "og:description", content: "Купить или продать квартиру и дом в Кумертау." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const icons = ["🔑", "💼", "🏡", "🏦", "⚖️", "🤝"];
+const icons = ["🔑", "💼", "🏦", "⚖️", "🤝"];
 
 function Index() {
   const { t } = useI18n();
