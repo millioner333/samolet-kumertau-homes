@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Form submissions go to Telegram (server fn `submitForm`, `src/lib/telegram.server.ts`), no DB storage — user chose Telegram as destination.
+- Captcha is an HMAC-signed math challenge keyed off TELEGRAM_BOT_TOKEN — avoids extra secret, verified server-side.
+- UI strings live in `src/lib/i18n.tsx` (ru/en/ba); legal pages are Russian-only text — Russian is the legally binding version.
+- Cookie consent uses `src/lib/consent.ts` with askEverywhere=true — Russian law, ask every visitor.
