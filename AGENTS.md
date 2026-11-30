@@ -34,3 +34,5 @@ use the editor.
 - Captcha is an HMAC-signed math challenge keyed off TELEGRAM_BOT_TOKEN — avoids extra secret, verified server-side.
 - UI strings live in `src/lib/i18n.tsx` (ru/en/ba); legal pages are Russian-only text — Russian is the legally binding version.
 - Cookie consent uses `src/lib/consent.ts` with askEverywhere=true — Russian law, ask every visitor.
+- Captcha tokens are single-use (nonce, in-memory) and submitForm is rate-limited per IP (5/10min) — tiny answer space would otherwise be brute-forceable.
+- Security headers are added in src/server.ts withSecurityHeaders — one place for all responses.

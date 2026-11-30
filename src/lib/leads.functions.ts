@@ -2,6 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { createCaptcha, verifyCaptcha } from "./captcha.server";
 import { esc, sendTelegram } from "./telegram.server";
+import { allow } from "./rate-limit.server";
+import { getRequestIP } from "@tanstack/react-start/server";
 
 export const getCaptcha = createServerFn({ method: "POST" }).handler(async () => createCaptcha());
 
@@ -28,6 +30,9 @@ const requestRu = { delete: "Удалить мои данные", withdraw: "О�
 export const submitForm = createServerFn({ method: "POST" })
   .inputValidator((d) => schema.parse(d))
   .handler(async ({ data }) => {
+    if (!allow(getRequestIP({ xForwardedFor: true }) ?? "unknown")) {
+      return { ok: false as const, error: "rate" as const };
+    }
     if (!(await verifyCaptcha(data.captchaToken, data.captchaAnswer))) {
       return { ok: false as const, error: "captcha" as const };
     }
