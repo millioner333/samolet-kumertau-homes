@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import agent from "@/assets/agent.jpeg.asset.json";
-import intro from "@/assets/agent-intro.mp4.asset.json";
 import flat from "@/assets/flat.jpg";
 import house from "@/assets/house.jpg";
 import newbuild from "@/assets/newbuild.jpg";
@@ -48,7 +47,7 @@ function Index() {
           <div className="rise relative mx-auto w-full max-w-sm [animation-delay:200ms]">
             <div className="absolute -inset-4 rounded-[2rem] bg-primary/20 blur-3xl" />
             <div className="relative aspect-[9/14] overflow-hidden rounded-[2rem] border border-primary/30 shadow-glow">
-              <video src={intro.url} poster={agent.url} autoPlay muted loop playsInline className="h-full w-full object-cover object-top" aria-label="Руководитель агентства «Самолет плюс»" />
+              <video src="/media/agent-intro.mp4" poster={agent.url} preload="auto" autoPlay muted loop playsInline className="h-full w-full object-cover object-top" aria-label="Руководитель агентства «Самолет плюс»" />
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background/90 to-transparent p-5">
                 <p className="font-display text-xl italic">“{t.about.quote}”</p>
               </div>

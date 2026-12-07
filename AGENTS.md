@@ -36,3 +36,4 @@ use the editor.
 - Cookie consent uses `src/lib/consent.ts` with askEverywhere=true — Russian law, ask every visitor.
 - Captcha tokens are single-use (nonce, in-memory) and submitForm is rate-limited per IP (5/10min) — tiny answer space would otherwise be brute-forceable.
 - Security headers are added in src/server.ts withSecurityHeaders — one place for all responses.
+- Serve the introduction video from public/media with preload="auto" and autoplay, not an asset/CDN pointer, to keep its initial load local and immediate.
