@@ -6,7 +6,7 @@ import { Logo } from "./Logo";
 export function Footer() {
   const { t } = useI18n();
   return (
-    <footer className="border-t border-border bg-card/50">
+    <footer id="contact" className="scroll-mt-24 border-t border-border bg-card/50">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-2 text-primary">

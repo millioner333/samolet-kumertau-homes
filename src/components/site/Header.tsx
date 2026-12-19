@@ -15,7 +15,7 @@ export function Header() {
           <a href="/#services" className="hover:text-foreground">{t.nav.services}</a>
           <a href="/#objects" className="hover:text-foreground">{t.nav.objects}</a>
           <a href="/#about" className="hover:text-foreground">{t.nav.about}</a>
-          <a href="/#contact" className="hover:text-foreground">{t.nav.contact}</a>
+          <a href="/#contact" className="hover:text-foreground">{t.footer.contacts}</a>
         </nav>
         <div className="flex shrink-0 rounded-full border border-border p-0.5" role="group" aria-label="Language">
           {LANGS.map((l) => (

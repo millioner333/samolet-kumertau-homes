@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import agent from "@/assets/agent.jpeg.asset.json";
+import agencyHead from "@/assets/agency-head.jpg.asset.json";
 import flat from "@/assets/flat.jpg";
 import house from "@/assets/house.jpg";
 import newbuild from "@/assets/newbuild.jpg";
 import { useI18n } from "@/lib/i18n";
-import { LeadForm } from "@/components/site/LeadForm";
 import { Logo } from "@/components/site/Logo";
 
 export const Route = createFileRoute("/")({
@@ -40,7 +40,7 @@ function Index() {
             </h1>
             <p className="mt-6 max-w-lg text-lg text-muted-foreground">{t.hero.text}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#contact" className="rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-glow transition hover:bg-primary-glow">{t.hero.cta}</a>
+              <a href="#contact" className="rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-glow transition hover:bg-primary-glow">{t.footer.contacts}</a>
               <a href="#objects" className="rounded-full border border-border px-6 py-3 font-semibold hover:bg-accent">{t.hero.cta2}</a>
             </div>
           </div>
@@ -94,7 +94,7 @@ function Index() {
 
       <section id="about" className="scroll-mt-24 border-y border-border bg-card/40">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-[0.8fr_1.2fr]">
-          <img src={agent.url} alt={t.about.kicker} loading="eager" fetchPriority="high" className="mx-auto aspect-square w-64 rounded-full border-4 border-primary/40 object-cover object-top md:w-80" />
+          <img src={agencyHead.url} alt={t.about.kicker} loading="eager" fetchPriority="high" className="mx-auto aspect-square w-64 rounded-full border-4 border-primary/40 object-cover object-top md:w-80" />
           <div>
             <p className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">{t.about.kicker}</p>
             <h2 className="mt-3 text-4xl md:text-5xl">{t.about.title}</h2>
@@ -104,13 +104,6 @@ function Index() {
         </div>
       </section>
 
-      <section id="contact" className="mx-auto max-w-3xl scroll-mt-24 px-4 py-24">
-        <div className="rounded-3xl border border-primary/30 bg-card p-6 shadow-glow md:p-10">
-          <h2 className="text-4xl">{t.form.title}</h2>
-          <p className="mt-2 mb-6 text-muted-foreground">{t.form.text}</p>
-          <LeadForm kind="lead" />
-        </div>
-      </section>
     </>
   );
 }
