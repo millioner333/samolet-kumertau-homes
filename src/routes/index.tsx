@@ -94,7 +94,7 @@ function Index() {
 
       <section id="about" className="scroll-mt-24 border-y border-border bg-card/40">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-[0.8fr_1.2fr]">
-          <img src={agent.url} alt={t.about.kicker} loading="lazy" className="mx-auto aspect-square w-64 rounded-full border-4 border-primary/40 object-cover object-top md:w-80" />
+          <img src={agent.url} alt={t.about.kicker} loading="eager" fetchPriority="high" className="mx-auto aspect-square w-64 rounded-full border-4 border-primary/40 object-cover object-top md:w-80" />
           <div>
             <p className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">{t.about.kicker}</p>
             <h2 className="mt-3 text-4xl md:text-5xl">{t.about.title}</h2>
