@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import agent from "@/assets/agent.jpeg.asset.json";
-import agencyHead from "@/assets/agency-head.jpg.asset.json";
+import agencyHead from "@/assets/agency-head-new.jpg.asset.json";
 import flat from "@/assets/flat.jpg";
 import house from "@/assets/house.jpg";
 import newbuild from "@/assets/newbuild.jpg";
