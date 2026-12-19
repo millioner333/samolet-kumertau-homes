@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import agent from "@/assets/agent.jpeg.asset.json";
-import agencyHead from "@/assets/agency-head-optimized.webp.asset.json";
 import flat from "@/assets/flat.jpg";
 import house from "@/assets/house.jpg";
 import newbuild from "@/assets/newbuild.jpg";
@@ -94,7 +93,10 @@ function Index() {
 
       <section id="about" className="scroll-mt-24 border-y border-border bg-card/40">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-[0.8fr_1.2fr]">
-          <img src={agencyHead.url} alt={t.about.kicker} loading="lazy" decoding="async" width={640} height={800} className="mx-auto aspect-square w-64 rounded-full border-4 border-primary/40 object-cover object-top md:w-80" />
+          <div className="relative mx-auto aspect-square w-64 overflow-hidden rounded-full border-4 border-primary/40 md:w-80">
+            <img src="/media/director-motion-poster.webp" alt={t.about.kicker} loading="eager" decoding="async" width={640} height={800} className="absolute inset-0 h-full w-full object-cover object-top" />
+            <video src="/media/director-motion.mp4" poster="/media/director-motion-poster.webp" preload="auto" autoPlay muted loop playsInline controls width={640} height={800} aria-label={t.about.kicker} className="relative h-full w-full object-cover object-top" />
+          </div>
           <div>
             <p className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">{t.about.kicker}</p>
             <h2 className="mt-3 text-4xl md:text-5xl">{t.about.title}</h2>
